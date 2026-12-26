@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Luis Jiménez · Jardines en Galicia. Asistencia remota en diseño de jardines pensado para el clima atlántico gallego: cuéntame tu jardín y trabajamos a distancia. Con guías gratuitas de jardinería y huerto." />
+<link rel="icon" href="data:," />
+<title>Jardines en Galicia — Luis Jiménez</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#f4f8f1; --bg2:#eef4ea; --card:#ffffff; --ink:#1d1d1f; --ink2:#45454b;
+    --green:#2e6b34; --green-strong:#1f4d26; --green-soft:rgba(46,107,52,.14); --terra:#a34e2c;
+    --hair:rgba(29,45,29,.12);
+    /* Cristal: translúcido de verdad, con borde luminoso tipo Liquid Glass */
+    --glass:rgba(255,255,255,.46);
+    --glass-strong:rgba(255,255,255,.58);
+    --glass-nav:rgba(255,255,255,.5);
+    --glass-nav-scrolled:rgba(255,255,255,.68);
+    --edge:rgba(255,255,255,.72);
+    --edge-soft:rgba(255,255,255,.38);
+    --sheen-hi:rgba(255,255,255,.5);
+    --chip-bg:rgba(255,255,255,.44); --chip-ink:#1d1d1f;
+    --field:rgba(255,255,255,.55);
+    --shadow:0 18px 44px rgba(31,56,34,.16), 0 3px 12px rgba(31,56,34,.08);
+    --shadow-lg:0 30px 80px rgba(31,56,34,.22), 0 6px 22px rgba(31,56,34,.1);
+    --inset:inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--edge-soft),
+            inset 1px 0 0 rgba(255,255,255,.28), inset -1px 0 0 rgba(255,255,255,.28);
+    --ease:cubic-bezier(.32,.72,0,1);
+    --spring:cubic-bezier(.34,1.56,.64,1);
+    --sheen:.25;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0a120c; --bg2:#101a12; --card:#1c1c1e; --ink:#f5f5f7; --ink2:#cfcfd4;
+      --green:#8fd69a; --green-strong:#b7e3bc; --green-soft:rgba(127,201,138,.16); --terra:#eda87e;
+      --hair:rgba(255,255,255,.16);
+      --glass:rgba(26,38,29,.52);
+      --glass-strong:rgba(30,44,34,.62);
+      --glass-nav:rgba(22,34,25,.55);
+      --glass-nav-scrolled:rgba(22,34,25,.74);
+      --edge:rgba(255,255,255,.34);
+      --edge-soft:rgba(255,255,255,.14);
+      --sheen-hi:rgba(255,255,255,.22);
+      --chip-bg:rgba(18,28,20,.5); --chip-ink:#f5f5f7;
+      --field:rgba(255,255,255,.1);
+      --shadow:0 18px 44px rgba(0,0,0,.5); --shadow-lg:0 30px 80px rgba(0,0,0,.65);
+      --inset:inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--edge-soft),
+              inset 1px 0 0 rgba(255,255,255,.1), inset -1px 0 0 rgba(255,255,255,.1);
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:112px}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+    font-size:1.0625rem;line-height:1.5;letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--green)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{letter-spacing:-.022em;line-height:1.08;margin:0;font-weight:700}
+  p{margin:0}
+  :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+
+  /* ---------- Fondo fotográfico fijo: lo que el cristal desenfoca ----------
+     La ilustración del jardín queda fija tras la página y se desplaza muy
+     despacio (parallax); los paneles de cristal la dejan ver borrosa al pasar. */
+  .backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+  .backdrop-photo{
+    position:absolute;inset:-9% -4%;
+    background:url(assets/img1.webp) center 38%/cover no-repeat;
+    filter:saturate(1.18);
+    transform:translate3d(0,var(--py,0px),0) scale(1.05);
+    will-change:transform;
+  }
+  .backdrop-veil{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(90% 55% at 12% 0%, rgba(255,255,255,.5), transparent 60%),
+      linear-gradient(180deg, rgba(248,250,245,.58), rgba(248,250,245,.76) 42%, rgba(243,248,240,.86));
+  }
+  .backdrop-wash{
+    position:absolute;inset:-14% -6%;
+    background:
+      radial-gradient(46% 34% at 8% 22%, rgba(88,150,92,.42), transparent 70%),
+      radial-gradient(42% 32% at 94% 14%, rgba(110,150,205,.4), transparent 70%),
+      radial-gradient(40% 30% at 88% 68%, rgba(232,170,150,.38), transparent 70%),
+      radial-gradient(48% 36% at 6% 84%, rgba(70,130,110,.4), transparent 70%),
+      radial-gradient(36% 26% at 52% 48%, rgba(240,205,140,.3), transparent 70%);
+    transform:translate3d(0,var(--wy,0px),0);
+    will-change:transform;
+  }
+  @media (prefers-color-scheme:dark){
+    .backdrop-photo{filter:saturate(1.05) brightness(.72)}
+    .backdrop-veil{background:
+      radial-gradient(90% 55% at 12% 0%, rgba(0,0,0,.25), transparent 60%),
+      linear-gradient(180deg, rgba(6,12,8,.62), rgba(6,12,8,.78) 42%, rgba(5,10,7,.88))}
+    .backdrop-wash{opacity:.55}
+  }
+
+  /* ---------- Material de cristal compartido ---------- */
+  .glass, .hero-panel, .help-card, .receive, .how-steps li,
+  .contact-intro, .brief, .free-block, .card, .month-box, .cat, .affiliate-note{
+    position:relative;
+    background:var(--glass);
+    backdrop-filter:blur(26px) saturate(1.9) brightness(1.05);
+    -webkit-backdrop-filter:blur(26px) saturate(1.9) brightness(1.05);
+    border:1px solid var(--edge-soft);
+    box-shadow:var(--shadow), var(--inset);
+  }
+  /* Brillo que recorre el borde superior y la superficie siguiendo el scroll */
+  .hero-panel::after, .help-card::after, .receive::after,
+  .how-steps li::after, .contact-intro::after, .brief::after, .free-block::after,
+  .card::after, .month-box::after, .cat::after, .affiliate-note::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:
+      linear-gradient(90deg, transparent, var(--sheen-hi), transparent) 0 0/42% 1.5px no-repeat,
+      linear-gradient(115deg, transparent 34%, rgba(255,255,255,.3) 48%, rgba(255,255,255,.06) 55%, transparent 68%);
+    background-size:42% 1.5px, 260% 260%;
+    background-position:calc(var(--sheen) * 170% - 35%) 0, calc(var(--sheen) * 115%) 0;
+    opacity:.6;
+  }
+  @media (prefers-color-scheme:dark){
+    .hero-panel::after, .help-card::after, .receive::after,
+    .how-steps li::after, .contact-intro::after, .brief::after, .free-block::after,
+    .card::after, .month-box::after, .cat::after, .affiliate-note::after{opacity:.45}
+  }
+
+  /* Respuesta inmediata al tocar + rebote elástico breve al soltar */
+  .press{transition:transform .55s var(--spring),background-color .25s ease,color .25s ease,box-shadow .4s var(--ease);will-change:transform}
+  .press:active{transform:scale(.955);transition-duration:.08s;transition-timing-function:ease-out}
+  @media (hover:hover) and (pointer:fine){
+    .lift:hover{transform:translateY(-4px) scale(1.008);box-shadow:var(--shadow-lg),var(--inset)}
+    .lift:active{transform:scale(.98);transition-duration:.08s}
+  }
+
+  /* ---------- Navegación flotante de cristal ---------- */
+  nav.top{
+    position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));z-index:30;
+    width:min(1080px, calc(100% - 24px));margin:calc(18px + env(safe-area-inset-top, 0px)) auto 0;
+    border-radius:999px;
+    background:var(--glass-nav);
+    backdrop-filter:blur(30px) saturate(2) brightness(1.06);
+    -webkit-backdrop-filter:blur(30px) saturate(2) brightness(1.06);
+    border:1px solid var(--edge-soft);
+    box-shadow:0 14px 38px rgba(31,56,34,.18), var(--inset);
+    transition:background-color .35s ease,box-shadow .35s ease,top .35s var(--ease);
+  }
+  nav.top::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(90deg, transparent, var(--sheen-hi), transparent) 0 0/38% 1.5px no-repeat;
+    background-position:calc(var(--sheen) * 175% - 37%) 0;opacity:.75;
+  }
+  nav.top.scrolled{top:8px;background:var(--glass-nav-scrolled);box-shadow:0 18px 46px rgba(31,56,34,.24),var(--inset)}
+  nav.top .wrap{max-width:none;display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px 10px 8px 20px}
+  .brand{font-weight:700;font-size:1.06rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin-right:auto;
+    display:inline-flex;align-items:center;gap:8px;min-height:40px;padding-right:10px}
+  .navlink{color:var(--ink);text-decoration:none;font-size:.94rem;font-weight:500;padding:8px 11px;border-radius:999px;
+    min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+  @media (hover:hover){.navlink:hover{background:rgba(255,255,255,.45)}}
+  @media (prefers-color-scheme:dark) and (hover:hover){.navlink:hover{background:rgba(255,255,255,.14)}}
+  .navlink.nav-cta{
+    position:relative;overflow:hidden;color:#fff;font-weight:600;padding:8px 17px;
+    background:linear-gradient(180deg, rgba(63,130,72,.88), rgba(38,92,46,.86));
+    border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 6px 18px rgba(46,107,52,.32), inset 0 1px 0 rgba(255,255,255,.5);
+    backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8);
+  }
+  @media (prefers-color-scheme:dark){.navlink.nav-cta{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.92), rgba(127,201,138,.88))}}
+  @media (max-width:760px){
+    nav.top{border-radius:30px}
+    nav.top .wrap{padding:8px 12px 10px 16px}
+    .navlink.hide-sm{display:none}
+  }
+
+  /* ---------- Hero ---------- */
+  /* La figura va más baja, apoyada con el codo casi sobre las letras del
+     titular: solo la cabeza sobresale un poco por encima del panel.
+     El codo está al 35,5 % de la altura de la ilustración; --fig-drop es
+     cuánto baja desde el borde superior hasta la altura del titular, y el
+     hueco que reserva el hero se reduce en la misma medida. */
+  header.hero{
+    --fig-h:clamp(400px,38vw,460px);
+    --fig-drop:clamp(96px,9vw,128px);
+    padding:calc(var(--fig-h) * .355 - var(--fig-drop) + 30px) 0 10px;
+  }
+  .hero-panel{
+    --hp-y:clamp(36px,6vw,64px);--hp-x:clamp(24px,6vw,72px);
+    border-radius:44px;padding:var(--hp-y) var(--hp-x);overflow:visible;
+    display:grid;grid-template-columns:minmax(0,1fr) calc(var(--fig-h) * .42);
+    column-gap:clamp(20px,4vw,56px);align-items:center;
+  }
+  .who{font-size:.95rem;font-weight:600;color:var(--terra);margin-bottom:12px;letter-spacing:-.005em}
+  header.hero h1{font-size:clamp(2.6rem,6.4vw,4.4rem);letter-spacing:-.028em;margin:0 0 18px}
+  header.hero h1 .accent{color:var(--green)}
+  .lead{max-width:660px;margin:0 0 30px;color:var(--ink2);font-size:1.22rem;line-height:1.45;letter-spacing:-.015em}
+  .hero-panel .cta-row{justify-content:flex-start}
+  /* Luis, más bajo y pegado al texto, con el codo casi sobre el titular */
+  .hero-figure{
+    position:absolute;z-index:2;margin:0;pointer-events:none;
+    top:calc(var(--fig-h) * -.355 + var(--fig-drop));right:clamp(56px,8vw,118px);
+  }
+  .hero-figure::before{
+    content:"";position:absolute;inset:-6% -60% 6%;pointer-events:none;
+    background:radial-gradient(50% 42% at 50% 38%, rgba(120,175,225,.5), rgba(120,175,225,0) 70%);
+  }
+  /* Sombra de contacto donde el codo se apoya, casi sobre las letras */
+  .hero-figure::after{
+    content:"";position:absolute;left:2%;top:34.5%;width:52%;height:30px;pointer-events:none;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(31,56,34,.38), rgba(31,56,34,0) 70%);
+  }
+  @media (prefers-color-scheme:dark){
+    .hero-figure::after{background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.6), rgba(0,0,0,0) 70%)}
+  }
+  .hero-figure img{
+    position:relative;z-index:1;width:auto;height:var(--fig-h);
+    filter:drop-shadow(0 18px 24px rgba(31,56,34,.22));
+    transform:rotate(-2.5deg);transform-origin:10% 35.5%;
+    animation:lean .9s var(--ease) .12s both;
+  }
+  @keyframes lean{
+    from{opacity:0;transform:translateY(18px) rotate(0deg)}
+    to{opacity:1;transform:rotate(-2.5deg)}
+  }
+  @media (max-width:860px){
+    /* En móvil, como en ordenador: el texto a la izquierda y la figura a su
+       derecha, dentro del panel para que se vea entera al entrar, sin
+       cortarse bajo la navegación. El titular comparte fila con la figura;
+       el párrafo y los botones van debajo a todo el ancho, para que el
+       texto no quede en una columna estrecha. */
+    header.hero{--fig-h:clamp(230px,72vw,340px);padding-top:20px}
+    .hero-panel{
+      --hp-y:26px;--hp-x:clamp(18px,5vw,24px);
+      grid-template-columns:minmax(0,1fr) calc(var(--fig-h) * .396);
+      grid-template-areas:"who fig" "title fig" "lead lead" "cta cta";
+      grid-template-rows:auto 1fr auto auto;
+      column-gap:14px;align-items:start;
+    }
+    .hero-text{display:contents}
+    .who{grid-area:who;text-align:left;font-size:.85rem;line-height:1.3;margin-bottom:7px}
+    header.hero h1{grid-area:title;text-align:left;font-size:clamp(1.72rem,8.8vw,2.6rem);margin-bottom:4px}
+    .lead{grid-area:lead;text-align:left;font-size:1.04rem;line-height:1.45;max-width:none;margin:16px 0 22px}
+    .hero-panel .cta-row{grid-area:cta;justify-content:flex-start}
+    .hero-panel .btn{flex:1 1 100%}
+    .hero-figure{
+      grid-area:fig;position:relative;top:auto;right:auto;
+      align-self:start;justify-self:end;margin-top:-4px;
+    }
+    .hero-figure::before{inset:-4% -30% 4%}
+  }
+  @media (min-width:601px) and (max-width:860px){
+    /* En pantallas intermedias hay sitio de sobra: la figura crece y el
+       bloque del titular se centra a su altura, como en ordenador. */
+    header.hero{--fig-h:clamp(320px,48vw,400px)}
+    .hero-panel{
+      --hp-y:34px;--hp-x:34px;column-gap:26px;
+      grid-template-areas:". fig" "who fig" "title fig" ". fig" "lead lead" "cta cta";
+      grid-template-rows:1fr auto auto 1fr auto auto;
+    }
+    .who{font-size:.95rem;margin-bottom:10px}
+    header.hero h1{font-size:clamp(2.6rem,6vw,3.1rem)}
+    .lead{font-size:1.14rem;margin-top:22px}
+    .hero-panel .btn{flex:0 1 auto}
+  }
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    position:relative;overflow:hidden;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 26px;
+    border-radius:999px;font-weight:600;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;cursor:pointer;font-family:inherit;
+    border:1px solid var(--edge-soft);
+    backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);
+  }
+  .btn::after,.buy::after,.social-btn::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.42) 48%, transparent 64%);
+    background-size:260% 260%;background-position:calc(var(--sheen) * 115%) 0;opacity:.55;
+  }
+  .btn-solid{
+    color:#fff;border-color:rgba(255,255,255,.42);
+    background:linear-gradient(180deg, rgba(63,130,72,.9), rgba(36,88,44,.88));
+    box-shadow:0 10px 28px rgba(46,107,52,.34), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.18);
+  }
+  @media (prefers-color-scheme:dark){.btn-solid{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.94), rgba(127,201,138,.9))}}
+  .btn-ghost{
+    color:var(--green);background:rgba(255,255,255,.42);
+    box-shadow:0 8px 24px rgba(31,56,34,.14), var(--inset);
+  }
+  @media (prefers-color-scheme:dark){.btn-ghost{background:rgba(255,255,255,.1)}}
+  .hero-img{
+    position:relative;border-radius:38px;overflow:hidden;max-width:980px;margin:24px auto 0;
+    border:1px solid var(--edge-soft);box-shadow:var(--shadow-lg),var(--inset);
+  }
+  .hero-img img{width:100%;height:auto;transform:scale(1.09) translateY(var(--iy,0px));will-change:transform}
+  .hero-chip{
+    position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);
+    background:var(--chip-bg);backdrop-filter:blur(24px) saturate(1.9);-webkit-backdrop-filter:blur(24px) saturate(1.9);
+    color:var(--chip-ink);border:1px solid var(--edge-soft);border-radius:999px;
+    padding:9px 17px;font-size:.92rem;font-weight:500;text-align:left;
+    box-shadow:0 10px 30px rgba(0,0,0,.2), var(--inset);
+  }
+  .hero-chip strong{font-weight:700}
+
+  /* ---------- Secciones ---------- */
+  section{padding:84px 0 6px}
+  section.alt{
+    margin:84px 12px 0;padding-bottom:84px;border-radius:48px;
+    background:linear-gradient(155deg, rgba(46,107,52,.15), rgba(110,150,205,.13) 55%, rgba(232,170,150,.14));
+    border:1px solid var(--edge-soft);
+    box-shadow:inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--edge-soft);
+  }
+  @media (prefers-color-scheme:dark){
+    section.alt{background:linear-gradient(155deg, rgba(46,107,52,.22), rgba(70,110,170,.16) 55%, rgba(180,110,80,.14))}
+  }
+  section.alt + section{padding-top:84px}
+  .sec-head{max-width:700px;margin-bottom:40px;text-shadow:0 1px 14px rgba(255,255,255,.55)}
+  @media (prefers-color-scheme:dark){.sec-head{text-shadow:0 1px 14px rgba(0,0,0,.6)}}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head h2{font-size:clamp(2rem,4.6vw,3rem);letter-spacing:-.026em;margin-bottom:12px}
+  .sec-head p{color:var(--ink2);font-size:1.14rem;line-height:1.45;letter-spacing:-.012em}
+
+  /* Aparición suave escalonada (solo transform/opacity). El contenido es
+     visible por defecto: la animación nunca deja una sección en blanco. */
+  .reveal.in{animation:rise .85s var(--ease) both;animation-delay:var(--d,0ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+
+  /* ---------- Ayuda / qué recibes ---------- */
+  .help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}
+  @media (max-width:800px){.help-grid{grid-template-columns:1fr}}
+  .help-card{border-radius:32px;padding:28px}
+  .help-card .num{font-size:.92rem;font-weight:700;color:var(--terra);letter-spacing:.02em}
+  .help-card h3{font-size:1.42rem;margin:8px 0 10px}
+  .help-card p{color:var(--ink2);font-size:1rem}
+  .design-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+  @media (max-width:800px){.design-layout{grid-template-columns:1fr}}
+  .design-img{border-radius:32px;overflow:hidden;min-height:280px;border:1px solid var(--edge-soft);box-shadow:var(--shadow),var(--inset)}
+  .design-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.14) translateY(var(--iy,0px));will-change:transform}
+  .receive{border-radius:32px;padding:30px}
+  .receive h3{font-size:1.55rem;margin-bottom:16px}
+  .receive ul{list-style:none;margin:0;padding:0;display:grid}
+  .receive li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--hair);color:var(--ink2)}
+  .receive li:first-child{border-top:0;padding-top:2px}
+  .receive li svg{flex:none;margin-top:3px;color:var(--green)}
+  .receive strong{color:var(--ink);font-weight:600}
+  .receive-note{margin-top:14px;color:var(--ink2);font-size:.96rem}
+
+  .how{margin-top:64px}
+  .how h3{font-size:clamp(1.7rem,3.6vw,2.3rem);letter-spacing:-.024em;margin-bottom:28px;text-shadow:0 1px 14px rgba(255,255,255,.55)}
+  @media (prefers-color-scheme:dark){.how h3{text-shadow:0 1px 14px rgba(0,0,0,.6)}}
+  .how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media (max-width:860px){.how-steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.how-steps{grid-template-columns:1fr}}
+  .how-steps li{color:var(--ink2);font-size:.99rem;border-radius:30px;padding:24px}
+  .how-steps .n{
+    display:inline-flex;width:38px;height:38px;border-radius:50%;color:#fff;
+    background:linear-gradient(180deg, rgba(63,130,72,.9), rgba(36,88,44,.88));
+    border:1px solid rgba(255,255,255,.42);
+    box-shadow:0 6px 16px rgba(46,107,52,.3), inset 0 1px 0 rgba(255,255,255,.55);
+    align-items:center;justify-content:center;font-weight:700;margin-bottom:12px;
+  }
+  @media (prefers-color-scheme:dark){.how-steps .n{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.94), rgba(127,201,138,.9))}}
+  .how-steps strong{display:block;color:var(--ink);font-size:1.08rem;letter-spacing:-.015em;margin-bottom:4px}
+
+  /* ---------- Contacto ---------- */
+  .contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:stretch}
+  @media (max-width:840px){.contact-layout{grid-template-columns:1fr}}
+  .contact-intro{border-radius:34px;padding:30px}
+  .contact-intro p{color:var(--ink2);font-size:1.08rem;margin-bottom:16px}
+  .contact-intro .cta-row{justify-content:flex-start;margin-top:22px}
+  .brief{border-radius:34px;padding:28px;display:grid;gap:16px;align-content:start}
+  .brief .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.brief .row2{grid-template-columns:1fr}}
+  .brief label{display:grid;gap:6px;font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+  .brief input,.brief select,.brief textarea{
+    font:inherit;font-weight:400;color:var(--ink);background:var(--field);
+    border:1px solid var(--edge-soft);border-radius:16px;padding:12px 14px;width:100%;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 2px 8px rgba(31,56,34,.06);
+    transition:border-color .2s ease,background-color .2s ease,box-shadow .25s ease;
+  }
+  .brief input:focus,.brief select:focus,.brief textarea:focus{
+    outline:none;border-color:var(--green);background:rgba(255,255,255,.78);
+    box-shadow:0 0 0 4px rgba(46,107,52,.18), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  @media (prefers-color-scheme:dark){
+    .brief input:focus,.brief select:focus,.brief textarea:focus{background:rgba(255,255,255,.16)}
+  }
+  .brief textarea{resize:vertical;line-height:1.45}
+  .preview-label{font-weight:600;font-size:.95rem;margin-bottom:-8px}
+  .brief .cta-row{justify-content:flex-start}
+  .brief-note{font-size:.92rem;color:var(--ink2)}
+  .copy-status{font-size:.94rem;font-weight:600;color:var(--green);min-height:1.3em}
+
+  /* ---------- Guías ---------- */
+  .guides-note{text-align:center;color:var(--ink2);margin-bottom:28px;font-size:1.02rem;text-shadow:0 1px 12px rgba(255,255,255,.55)}
+  @media (prefers-color-scheme:dark){.guides-note{text-shadow:0 1px 12px rgba(0,0,0,.6)}}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  @media (max-width:380px){.grid{grid-template-columns:1fr}}
+  .card{border-radius:34px;overflow:hidden;display:flex;flex-direction:column}
+  .cover{padding:34px 26px 28px;text-align:center;color:#fdfaf1;position:relative}
+  .cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg, rgba(255,255,255,.28), transparent 46%)}
+  .cover svg{margin:0 auto;position:relative;z-index:1}
+  .cover-title{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.16;margin:14px 0 5px;position:relative;z-index:1}
+  .cover-sub{font-size:.92rem;font-weight:600;opacity:.88;position:relative;z-index:1}
+  .c-jardin{background:linear-gradient(160deg, rgba(61,107,65,.92), rgba(34,61,39,.94))}
+  .c-huerto{background:linear-gradient(160deg, rgba(125,143,58,.92), rgba(72,87,31,.94))}
+  .c-mant{background:linear-gradient(160deg, rgba(77,125,116,.92), rgba(42,74,68,.94))}
+  .c-diseno{background:linear-gradient(160deg, rgba(151,112,63,.92), rgba(95,69,37,.94))}
+  .c-poda{background:linear-gradient(160deg, rgba(138,79,58,.92), rgba(84,48,31,.94))}
+  .c-calendario{background:linear-gradient(160deg, rgba(63,116,140,.92), rgba(34,72,99,.94))}
+  .card-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .card-body p{color:var(--ink2);font-size:.99rem}
+  .card-meta{display:flex;gap:7px;flex-wrap:wrap}
+  .tag{
+    background:rgba(255,255,255,.42);color:var(--ink);border:1px solid var(--edge-soft);
+    border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:600;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  @media (prefers-color-scheme:dark){.tag{background:rgba(255,255,255,.1)}}
+  .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}
+  .price{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:var(--green)}
+  .buy{
+    position:relative;overflow:hidden;color:#fff;text-decoration:none;font-weight:600;
+    padding:11px 20px;border-radius:999px;min-height:46px;display:inline-flex;align-items:center;
+    background:linear-gradient(180deg, rgba(196,106,66,.92), rgba(163,78,44,.9));
+    border:1px solid rgba(255,255,255,.42);
+    box-shadow:0 8px 22px rgba(184,92,56,.34), inset 0 1px 0 rgba(255,255,255,.55);
+    backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8);
+  }
+  @media (prefers-color-scheme:dark){.buy{color:#2a1408;background:linear-gradient(180deg, rgba(244,186,146,.94), rgba(237,168,126,.9))}}
+  /* Calendario 2027 primero, como tarjeta destacada a todo el ancho;
+     debajo van los vídeos y después las cinco guías. */
+  .grid-featured{grid-template-columns:1fr}
+  .card-featured{flex-direction:row}
+  .card-featured .cover{flex:0 0 36%;display:flex;flex-direction:column;justify-content:center}
+  .card-featured .card-body{justify-content:center}
+  @media (max-width:640px){
+    .card-featured{flex-direction:column}
+    .card-featured .cover{flex:none}
+  }
+  .resources-note{margin-top:26px;text-align:center;color:var(--ink2);font-size:.98rem;text-shadow:0 1px 12px rgba(255,255,255,.55)}
+  @media (prefers-color-scheme:dark){.resources-note{text-shadow:0 1px 12px rgba(0,0,0,.6)}}
+
+  /* ---------- Vídeos de las guías ---------- */
+  .video-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 18px;
+    align-items:stretch;
+  }
+  .video-block{
+    position:relative;border-radius:40px;padding:clamp(26px,4vw,38px);
+    background:var(--glass);
+    backdrop-filter:blur(26px) saturate(1.9) brightness(1.05);
+    -webkit-backdrop-filter:blur(26px) saturate(1.9) brightness(1.05);
+    border:1px solid var(--edge-soft);
+    box-shadow:var(--shadow), var(--inset);
+    display:flex;flex-direction:column;gap:26px;
+  }
+  .video-block::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:
+      linear-gradient(90deg, transparent, var(--sheen-hi), transparent) 0 0/42% 1.5px no-repeat,
+      linear-gradient(115deg, transparent 34%, rgba(255,255,255,.3) 48%, rgba(255,255,255,.06) 55%, transparent 68%);
+    background-size:42% 1.5px, 260% 260%;
+    background-position:calc(var(--sheen) * 170% - 35%) 0, calc(var(--sheen) * 115%) 0;
+    opacity:.6;
+  }
+  @media (prefers-color-scheme:dark){.video-block::after{opacity:.45}}
+  .video-copy{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
+  .video-tag{font-weight:700;font-size:.9rem;color:var(--terra);margin-bottom:8px}
+  .video-copy h3{font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.024em;margin-bottom:12px}
+  .video-copy p{color:var(--ink2);font-size:1.05rem;max-width:520px;margin-bottom:24px}
+  .video-copy .cta-row{justify-content:flex-start;margin-top:auto}
+  .video-frame{
+    position:relative;z-index:1;align-self:center;width:min(300px,100%);
+    aspect-ratio:9/16;border-radius:30px;overflow:hidden;
+    background:linear-gradient(160deg, rgba(151,112,63,.28), rgba(46,107,52,.3));
+    border:1px solid var(--edge-soft);box-shadow:var(--shadow-lg),var(--inset);
+  }
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .video-poster{
+    position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;
+    background:none;font:inherit;-webkit-tap-highlight-color:transparent;
+  }
+  .video-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .video-poster::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(20,32,20,.08) 55%, rgba(20,32,20,.55));
+  }
+  .video-play{
+    position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:76px;height:54px;border-radius:16px;background:rgba(204,0,0,.92);
+    display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);
+    transition:transform .18s ease, background .18s ease;
+  }
+  .video-poster:hover .video-play,.video-poster:focus-visible .video-play{background:#e62117;transform:translate(-50%,-50%) scale(1.06)}
+  .video-poster:focus-visible{outline:3px solid var(--terra);outline-offset:-3px}
+  .video-poster-label{
+    position:absolute;z-index:1;left:16px;right:16px;bottom:16px;text-align:left;
+    color:#fff;font-weight:700;font-size:1.02rem;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.45);
+  }
+  .video-poster-label span{display:block;font-weight:600;font-size:.86rem;opacity:.92;margin-top:2px}
+  @media (prefers-reduced-motion:reduce){.video-play{transition:none}}
+  @media (max-width:820px){
+    .video-row{grid-template-columns:1fr}
+    .video-block{text-align:center}
+    .video-copy p{margin-left:auto;margin-right:auto}
+    .video-copy .cta-row{justify-content:center}
+    .video-frame{width:min(320px,100%)}
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .video-block{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+    .video-block::after{display:none}
+  }
+  @media (prefers-contrast:more){
+    .video-block{border-width:1.5px}
+  }
+
+  /* ---------- Checklist (cierre, antes del pie) ---------- */
+  .free-block{max-width:780px;margin:0 auto;text-align:center;border-radius:40px;padding:42px 34px}
+  .free-tag{font-weight:700;font-size:.9rem;color:var(--terra);margin-bottom:8px}
+  .free-block h3{font-size:clamp(1.7rem,3.8vw,2.3rem);letter-spacing:-.024em;margin-bottom:10px}
+  .free-block p{color:var(--ink2);max-width:560px;margin:0 auto 22px;font-size:1.05rem}
+  .free-block .free-note{margin:14px auto 0;font-size:.93rem}
+
+  /* ---------- Este mes ---------- */
+  .month-box{border-radius:38px;padding:30px}
+  .month-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .month-chips button{
+    background:rgba(255,255,255,.4);color:var(--ink);border:1px solid var(--edge-soft);
+    border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;font-size:.94rem;
+    letter-spacing:-.01em;cursor:pointer;min-height:42px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 4px 14px rgba(31,56,34,.1);
+    backdrop-filter:blur(14px) saturate(1.7);-webkit-backdrop-filter:blur(14px) saturate(1.7);
+  }
+  @media (prefers-color-scheme:dark){.month-chips button{background:rgba(255,255,255,.1)}}
+  .month-chips button[aria-pressed="true"]{
+    color:#fff;border-color:rgba(255,255,255,.42);
+    background:linear-gradient(180deg, rgba(63,130,72,.92), rgba(36,88,44,.9));
+    box-shadow:0 8px 20px rgba(46,107,52,.32), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  @media (prefers-color-scheme:dark){.month-chips button[aria-pressed="true"]{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.94), rgba(127,201,138,.9))}}
+  .month-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+  .month-cols.switching{opacity:0;transform:translateY(8px)}
+  @media (max-width:640px){.month-cols{grid-template-columns:1fr}}
+  .month-cols h3{font-size:1.35rem;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+  .month-cols h3 svg{color:var(--green)}
+  .month-cols ul{margin:0;padding:0;list-style:none;color:var(--ink2)}
+  .month-cols li{padding:9px 0 9px 22px;position:relative;border-top:1px solid var(--hair)}
+  .month-cols li:first-child{border-top:0}
+  .month-cols li::before{content:"";position:absolute;left:2px;top:1.05em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .month-note{margin-top:22px;font-size:.94rem;color:var(--ink2)}
+
+  /* ---------- Recomendados ---------- */
+  .amazon-head{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:stretch;margin-bottom:18px}
+  @media (max-width:800px){.amazon-head{grid-template-columns:1fr}}
+  .cat{border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:9px}
+  .cat h3{font-size:1.35rem}
+  .cat p{color:var(--ink2);font-size:.99rem;flex:1}
+  .cat a{font-weight:600;color:var(--terra);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:5px}
+  @media (hover:hover){.cat a:hover{text-decoration:underline}}
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  @media (max-width:380px){.cat-grid{grid-template-columns:1fr}}
+  .affiliate-note{margin-top:22px;font-size:.92rem;color:var(--ink2);border-radius:28px;padding:20px 24px;line-height:1.55}
+
+  /* ---------- Sígueme / pie ---------- */
+  .about{display:flex;gap:12px;flex-wrap:wrap}
+  .social-btn{
+    position:relative;overflow:hidden;
+    display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 22px;border-radius:999px;
+    background:rgba(255,255,255,.42);color:var(--green);font-weight:600;text-decoration:none;
+    border:1px solid var(--edge-soft);box-shadow:0 8px 24px rgba(31,56,34,.14),var(--inset);
+    backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);
+  }
+  @media (prefers-color-scheme:dark){.social-btn{background:rgba(255,255,255,.1)}}
+  footer{
+    margin:90px 12px 12px;border-radius:44px;
+    background:var(--glass);
+    backdrop-filter:blur(26px) saturate(1.9);-webkit-backdrop-filter:blur(26px) saturate(1.9);
+    border:1px solid var(--edge-soft);box-shadow:var(--shadow),var(--inset);
+  }
+  footer .wrap{padding-top:38px;padding-bottom:42px;display:grid;gap:9px}
+  footer p{color:var(--ink2);font-size:.95rem}
+  footer .f-brand{font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  footer a{font-weight:600;text-decoration:none}
+  @media (hover:hover){footer a:hover{text-decoration:underline}}
+
+  /* ---------- Accesibilidad: movimiento, transparencia, contraste ---------- */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.in,.hero-figure img{animation:none}
+    .press,.lift,.month-cols,nav.top{transition:opacity .2s ease}
+    .press:active,.lift:hover,.lift:active{transform:none}
+    .month-cols.switching{transform:none}
+    .backdrop-photo,.backdrop-wash,.hero-img img,.design-img img{transform:none}
+    .hero-img img,.design-img img{transform:scale(1.02)}
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .backdrop{display:none}
+    body{background:var(--bg)}
+    nav.top,.hero-panel,.help-card,.receive,.how-steps li,.contact-intro,
+    .brief,.free-block,.card,.month-box,.cat,.affiliate-note,footer,.hero-chip,
+    .btn,.buy,.social-btn,.month-chips button,.tag{
+      backdrop-filter:none;-webkit-backdrop-filter:none;
+    }
+    nav.top,.hero-panel,.help-card,.receive,.how-steps li,.contact-intro,
+    .brief,.free-block,.card,.month-box,.cat,.affiliate-note,footer{background:var(--card)}
+    section.alt{background:var(--bg2)}
+    .hero-chip{background:var(--card);color:var(--ink)}
+    .btn-ghost,.social-btn,.month-chips button,.tag{background:var(--bg2)}
+    .hero-panel::after,.help-card::after,.receive::after,
+    .how-steps li::after,.contact-intro::after,.brief::after,.free-block::after,
+    .card::after,.month-box::after,.cat::after,.affiliate-note::after,
+    nav.top::after,.btn::after,.buy::after,.social-btn::after{display:none}
+  }
+  @media (prefers-contrast:more){
+    :root{
+      --ink2:#2f2f33;--hair:rgba(0,0,0,.35);
+      --glass:rgba(255,255,255,.94);--glass-nav:rgba(255,255,255,.96);
+      --glass-nav-scrolled:rgba(255,255,255,.98);--edge:rgba(0,0,0,.3);--edge-soft:rgba(0,0,0,.35);
+      --chip-bg:rgba(255,255,255,.95);--field:#ffffff;
+    }
+    .backdrop-veil{background:rgba(251,251,253,.93)}
+    .backdrop-wash{display:none}
+    .help-card,.receive,.brief,.card,.month-box,.cat,.free-block,
+    .hero-panel,.contact-intro,.how-steps li,nav.top,footer{border-width:1.5px}
+    .sec-head,.how h3,.guides-note,.resources-note{text-shadow:none}
+  }
+  @media (prefers-contrast:more) and (prefers-color-scheme:dark){
+    :root{
+      --ink2:#e8e8ec;--hair:rgba(255,255,255,.45);
+      --glass:rgba(24,32,26,.96);--glass-nav:rgba(20,28,22,.97);
+      --glass-nav-scrolled:rgba(20,28,22,.98);--edge:rgba(255,255,255,.55);--edge-soft:rgba(255,255,255,.5);
+      --chip-bg:rgba(16,24,18,.96);--field:#141a15;
+    }
+    .backdrop-veil{background:rgba(5,9,6,.94)}
+  }
+</style>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop-photo"></div>
+  <div class="backdrop-veil"></div>
+  <div class="backdrop-wash"></div>
+</div>
+
+
+
+<nav class="top" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand press" href="#inicio">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c0-5 0-9 0-12" stroke="#2e6b34" stroke-width="2" stroke-linecap="round"/><path d="M12 9C12 5 9 2.5 4.5 2.5c0 4.5 2.5 6.5 7.5 6.5Z" fill="#7a9b76"/><path d="M12 12c0-4 3-6.5 7.5-6.5 0 4.5-2.5 6.5-7.5 6.5Z" fill="#2e6b34"/></svg>
+      Jardines en Galicia
+    </a>
+    <a class="navlink press" href="#diseno">Diseño remoto</a>
+    <a class="navlink press hide-sm" href="#como">Cómo trabajamos</a>
+    <a class="navlink press" href="#guias">Guías gratis</a>
+    <a class="navlink press hide-sm" href="#mes">Este mes</a>
+    <a class="navlink press hide-sm" href="#recomendados">Recomendados</a>
+    <a class="navlink nav-cta press" href="#contacto">Cuéntame tu jardín</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-panel">
+      <div class="hero-text">
+        <p class="who">Luis Jiménez · Jardines en Galicia</p>
+        <h1>Diseño de jardines a distancia, <span class="accent">pensado para Galicia</span></h1>
+        <p class="lead">Te ayudo a diseñar tu jardín sin moverte de casa: me envías fotos y medidas, hablamos de lo que buscas y te entrego una propuesta pensada para nuestra tierra —la lluvia, el viento de la costa y los suelos de aquí— y para que puedas llevarla a cabo por fases.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid press" href="#contacto">Quiero diseñar mi jardín</a>
+          <a class="btn btn-ghost press" href="#guias">Ver guías gratuitas</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="assets/img2.webp" width="414" height="1046" alt="Ilustración de Luis Jiménez con traje azul claro y gorra, con las tijeras de podar en la mano" />
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/img3.webp" alt="Ilustración en acuarela de un jardín gallego con hortensias, camelias, un pequeño huerto y un hórreo de piedra" />
+      <p class="hero-chip">Asistencia remota para jardines de toda <strong>Galicia</strong>, desde <strong>A Coruña · Oleiros · Culleredo</strong>.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="diseno">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>En qué te ayudo</h2>
+        <p>Asistencia remota de diseño para jardines gallegos, pequeños o medianos. Tú me enseñas tu jardín tal como está hoy y yo te devuelvo un plan claro para transformarlo, sin que tengas que hacerlo todo de golpe.</p>
+      </div>
+      <div class="help-grid">
+        <article class="help-card press lift reveal">
+          <span class="num">01</span>
+          <h3>Diseño completo de tu jardín</h3>
+          <p>Para jardines pequeños o medianos que parten de cero o casi: distribución de zonas, caminos, macizos y rincones de estar, con plantas que se dan bien en clima atlántico.</p>
+        </article>
+        <article class="help-card press lift reveal">
+          <span class="num">02</span>
+          <h3>Rediseño de un jardín que no funciona</h3>
+          <p>Si tu jardín se ha quedado desordenado, da demasiado trabajo o hay zonas que no usas, lo reordenamos aprovechando lo que ya tienes y lo que merece la pena conservar.</p>
+        </article>
+        <article class="help-card press lift reveal">
+          <span class="num">03</span>
+          <h3>Plan de plantación con poco mantenimiento</h3>
+          <p>Qué plantar y dónde según la orientación, el suelo y el viento de tu parcela, buscando un jardín bonito todo el año que no te esclavice cada fin de semana.</p>
+        </article>
+      </div>
+      <div class="design-layout">
+        <div class="design-img reveal">
+          <img src="assets/img4.webp" alt="Plano de jardín en acuarela sobre una mesa de madera, con lápiz y muestras de plantas" />
+        </div>
+        <div class="receive reveal">
+          <h3>Qué recibes</h3>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>La <strong>distribución del jardín</strong>: zonas, caminos y macizos pensados para cómo lo vas a usar.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Una <strong>propuesta visual</strong> del resultado, con Realtime Landscaping Architect cuando el proyecto lo pide, para verlo antes de plantar nada.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>La <strong>lista de plantas con cantidades</strong>, elegidas para clima atlántico y poco mantenimiento.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>El <strong>orden de ejecución por fases</strong>, para hacerlo poco a poco y en la época adecuada de cada tarea.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Los <strong>cuidados iniciales</strong> de lo recién plantado, para que arraigue bien el primer año.</span></li>
+          </ul>
+          <p class="receive-note">Cada jardín es distinto, así que primero hablamos de tu caso y te digo con claridad qué puedo hacer por ti.</p>
+        </div>
+      </div>
+      <div class="how reveal" id="como">
+        <h3>Cómo trabajamos</h3>
+        <ol class="how-steps">
+          <li><span class="n">1</span><strong>Me cuentas tu jardín</strong>Escríbeme con el formulario de abajo, por correo o por Instagram y dime qué quieres conseguir.</li>
+          <li><span class="n">2</span><strong>Me envías fotos y medidas</strong>Fotos del jardín desde varios ángulos, medidas aproximadas y la orientación: dónde da el sol y de dónde viene el viento.</li>
+          <li><span class="n">3</span><strong>Hablamos de lo que buscas</strong>Estilo, uso, tiempo que quieres dedicarle y qué plantas te gustan o no quieres ver ni en pintura.</li>
+          <li><span class="n">4</span><strong>Recibes la propuesta y la ajustamos</strong>Te entrego el diseño con su lista de plantas y fases, y hacemos un ajuste con tus comentarios.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Cuéntame tu jardín</h2>
+        <p>Déjame tus datos y una idea de lo que buscas, y te respondo personalmente. Sin compromiso: primero hablamos de tu caso.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-intro reveal">
+          <p>Cuanto más me cuentes —dónde está el jardín, su tamaño aproximado, qué te gustaría cambiar y si tienes fotos a mano—, mejor podré decirte cómo ayudarte.</p>
+          <p>Si prefieres escribirme directamente, también estoy en Instagram y en el correo:</p>
+          <div class="cta-row">
+            <a class="btn btn-ghost press" href="https://www.instagram.com/lu.a.jimenez/" target="_blank" rel="noopener">Instagram · @lu.a.jimenez</a>
+            <a class="btn btn-ghost press" href="mailto:bilbacin@gmail.com?subject=Quiero%20dise%C3%B1ar%20mi%20jard%C3%ADn">bilbacin@gmail.com</a>
+          </div>
+        </div>
+        <form class="brief reveal" id="briefForm">
+          <div class="row2">
+            <label>Tu nombre
+              <input type="text" id="fNombre" autocomplete="name" placeholder="¿Cómo te llamas?" />
+            </label>
+            <label>Localidad del jardín
+              <input type="text" id="fLocalidad" placeholder="Ej.: Oleiros, Vigo, Lugo…" />
+            </label>
+          </div>
+          <div class="row2">
+            <label>Qué necesitas
+              <select id="fTipo">
+                <option>Diseño completo de mi jardín</option>
+                <option>Rediseñar un jardín que no funciona</option>
+                <option>Plan de plantación con poco mantenimiento</option>
+                <option>Todavía no lo sé, quiero orientación</option>
+              </select>
+            </label>
+            <label>Tamaño aproximado
+              <select id="fTamano">
+                <option>Pequeño (menos de 100 m²)</option>
+                <option>Mediano (de 100 a 500 m²)</option>
+                <option>Grande (más de 500 m²)</option>
+                <option>No lo sé</option>
+              </select>
+            </label>
+          </div>
+          <label>Cuéntame tu jardín
+            <textarea id="fMensaje" rows="4" placeholder="Cómo es ahora, qué te gustaría conseguir, qué plantas te gustan, cuánto tiempo quieres dedicarle…"></textarea>
+          </label>
+          <p class="preview-label">Tu mensaje, listo para enviar:</p>
+          <textarea id="fPreview" rows="7" readonly aria-label="Vista previa del mensaje"></textarea>
+          <div class="cta-row">
+            <a class="btn btn-solid press" id="mailBtn" href="mailto:bilbacin@gmail.com?subject=Quiero%20dise%C3%B1ar%20mi%20jard%C3%ADn">Enviar por correo</a>
+            <button class="btn btn-ghost press" type="button" id="copyBtn">Copiar mensaje</button>
+          </div>
+          <p class="brief-note">Al pulsar «Enviar por correo» se abrirá tu programa de correo con el mensaje ya escrito; no se envía nada hasta que tú lo envíes. Si lo prefieres, copia el mensaje y pégamelo en Instagram.</p>
+          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="guias">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <h2>Recursos gratuitos</h2>
+        <p>Si prefieres empezar por tu cuenta, aquí tienes el calendario 2027 y las cinco guías, gratuitas en PDF y EPUB y escritas desde la práctica para el clima atlántico gallego.</p>
+      </div>
+
+
+      <p class="guides-note">Se descargan gratis en Gumroad: elige la que necesites y solo te pedirá tu correo para enviártela.</p>
+
+      <div class="grid grid-featured">
+        <article class="card card-featured press lift reveal">
+          <div class="cover c-calendario">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" stroke="#d7ecf2" stroke-width="1.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="#d7ecf2" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.5" cy="13" r="1.1" fill="#d7ecf2"/><circle cx="11.5" cy="13" r="1.1" fill="#d7ecf2"/><circle cx="7.5" cy="16.8" r="1.1" fill="#d7ecf2"/><circle cx="11.5" cy="16.8" r="1.1" fill="#a9c49b"/><path d="M17.8 12.2a3.1 3.1 0 1 0 1.9 5.3 3.7 3.7 0 0 1-1.9-5.3Z" fill="#f2d492"/></svg>
+            <div class="cover-title">Calendario de jardín Galicia 2027</div>
+            <div class="cover-sub">Mes a mes · 2027</div>
+          </div>
+          <div class="card-body">
+            <p>Calendario imprimible con las tareas de cada mes en el jardín, los festivos de Galicia y el calendario lunar. Dos versiones, horizontal y vertical, para imprimir y encuadernar como prefieras.</p>
+            <div class="card-meta"><span class="tag">PDF imprimible</span><span class="tag">Horizontal + vertical</span><span class="tag">Festivos y luna</span></div>
+            <div class="card-foot"><span class="price">Gratis</span><a class="buy press" href="https://bilbacin.gumroad.com/l/ifgjd" target="_blank" rel="noopener">Descargar gratis</a></div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="video-row">
+      <div class="video-block reveal">
+        <div class="video-copy">
+          <p class="video-tag">Vídeo · Guía «Diseño de jardín pequeño»</p>
+          <h3>Jardín pequeño: 3 trucos</h3>
+          <p>¿Jardín pequeño? Tres trucos que lo cambian todo en 30 segundos: camino en diagonal, macetas grandes y trabajar en vertical. Si quieres el paso a paso completo, descárgate la guía gratuita.</p>
+          <div class="cta-row">
+            <a class="btn btn-solid press" href="https://bilbacin.gumroad.com/l/foddku" target="_blank" rel="noopener">Descargar la guía gratis</a>
+            <a class="btn btn-ghost press" href="https://youtube.com/shorts/PRVFoVLIU24?is=i1CgmucYn211aYYc" target="_blank" rel="noopener">Ver en YouTube</a>
+          </div>
+        </div>
+        <div class="video-frame">
+          <button class="video-poster" type="button" data-video-id="PRVFoVLIU24" data-video-title="Vídeo: Jardín pequeño: 3 trucos" aria-label="Reproducir el vídeo «Jardín pequeño: 3 trucos» (30 segundos)">
+            <img src="assets/img5.webp" alt="" loading="lazy">
+            <span class="video-play" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </span>
+            <span class="video-poster-label">Jardín pequeño: 3 trucos<span>Vídeo de 30 segundos · Toca para verlo</span></span>
+          </button>
+          <noscript>
+            <iframe src="https://www.youtube.com/embed/PRVFoVLIU24" title="Vídeo: Jardín pequeño: 3 trucos" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </noscript>
+        </div>
+      </div>
+
+      <div class="video-block reveal">
+        <div class="video-copy">
+          <p class="video-tag">Vídeo · Guía «Jardín con poco mantenimiento en Galicia»</p>
+          <h3>Jardín bonito sin ser esclavo</h3>
+          <p>Si cada fin de semana segas, riegas y arrancas malas hierbas, el problema no eres tú: es el diseño. Planta adecuada en el sitio adecuado, nada de suelo desnudo y plantas en grupos de tres o cinco.</p>
+          <div class="cta-row">
+            <a class="btn btn-solid press" href="https://bilbacin.gumroad.com/l/yyrej" target="_blank" rel="noopener">Descargar la guía gratis</a>
+            <a class="btn btn-ghost press" href="https://youtube.com/shorts/dtSuNTOkKUs" target="_blank" rel="noopener">Ver en YouTube</a>
+          </div>
+        </div>
+        <div class="video-frame">
+          <button class="video-poster" type="button" data-video-id="dtSuNTOkKUs" data-video-title="Vídeo: Jardín bonito sin ser esclavo" aria-label="Reproducir el vídeo «Jardín bonito sin ser esclavo»">
+            <img src="assets/img6.webp" alt="" loading="lazy" style="object-position:72% center">
+            <span class="video-play" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </span>
+            <span class="video-poster-label">Jardín bonito sin ser esclavo<span>Vídeo corto · Toca para verlo</span></span>
+          </button>
+          <noscript>
+            <iframe src="https://www.youtube.com/embed/dtSuNTOkKUs" title="Vídeo: Jardín bonito sin ser esclavo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </noscript>
+        </div>
+      </div>
+      </div>
+
+      <div class="grid">
+        <article class="card press lift reveal">
+          <div class="cover c-jardin">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="14" r="3.2" fill="#e9b7c9"/><circle cx="6.5" cy="10" r="2.6" fill="#b9cfe8"/><circle cx="17.5" cy="10" r="2.6" fill="#b9cfe8"/><circle cx="8" cy="17.5" r="2.4" fill="#fdfaf1"/><circle cx="16" cy="17.5" r="2.4" fill="#fdfaf1"/><path d="M12 21v-3M5 21c1-2 3-3 5-3M19 21c-1-2-3-3-5-3" stroke="#a9c49b" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div class="cover-title">Tu jardín en Galicia mes a mes</div>
+            <div class="cover-sub">La guía completa</div>
+          </div>
+          <div class="card-body">
+            <p>Qué hacer cada mes: tareas, plantación y poda. Plantas para sol, sombra y costa ventosa, cuidado del césped, los 10 errores más comunes en A Coruña, Oleiros y Culleredo, y una checklist imprimible para no perderte.</p>
+            <div class="card-meta"><span class="tag">25 páginas</span><span class="tag">PDF + EPUB</span><span class="tag">Checklist imprimible</span></div>
+            <div class="card-foot"><span class="price">Gratis</span><a class="buy press" href="https://bilbacin.gumroad.com/l/dvjxml" target="_blank" rel="noopener">Descargar gratis</a></div>
+          </div>
+        </article>
+
+        <article class="card press lift reveal">
+          <div class="cover c-huerto">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8" stroke="#d9e2ae" stroke-width="2" stroke-linecap="round"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5ZM12 11c0-3 2-5 5-5 0 3-2 5-5 5Z" fill="#eef2cd"/><circle cx="7" cy="19" r="2.2" fill="#e08d5f"/><circle cx="17" cy="19" r="2.2" fill="#e0c05f"/><path d="M3 21h18" stroke="#d9e2ae" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div class="cover-title">Huerto en Galicia mes a mes</div>
+            <div class="cover-sub">Siembra · Planta · Cosecha</div>
+          </div>
+          <div class="card-body">
+            <p>El calendario del huerto gallego: qué sembrar, plantar y cosechar cada mes en clima atlántico, con los cultivos que mejor se dan aquí y cómo organizar los bancales durante todo el año.</p>
+            <div class="card-meta"><span class="tag">PDF + EPUB</span><span class="tag">Calendario anual</span></div>
+            <div class="card-foot"><span class="price">Gratis</span><a class="buy press" href="https://bilbacin.gumroad.com/l/dtmdkq" target="_blank" rel="noopener">Descargar gratis</a></div>
+          </div>
+        </article>
+
+        <article class="card press lift reveal">
+          <div class="cover c-mant">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c0-6 0-10 1-14" stroke="#bcd6cb" stroke-width="2" stroke-linecap="round"/><path d="M13 7C13 4 15 2 19 2c0 3.4-1.8 5-6 5ZM11 10C9 8 6.5 7.5 4 8.5c1 2.8 3.4 3.7 7 1.5Z" fill="#cfe5d8"/><path d="M4 21h16" stroke="#bcd6cb" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div class="cover-title">Jardín con poco mantenimiento en Galicia</div>
+            <div class="cover-sub">Bonito sin esclavitud</div>
+          </div>
+          <div class="card-body">
+            <p>Un jardín que se ve bien todo el año trabajando mucho menos en él: plantas resistentes que aguantan nuestro clima, menos riego, menos siega y trucos para que las malas hierbas no te ganen.</p>
+            <div class="card-meta"><span class="tag">PDF + EPUB</span><span class="tag">Plantas resistentes</span></div>
+            <div class="card-foot"><span class="price">Gratis</span><a class="buy press" href="https://bilbacin.gumroad.com/l/yyrej" target="_blank" rel="noopener">Descargar gratis</a></div>
+          </div>
+        </article>
+
+        <article class="card press lift reveal">
+          <div class="cover c-diseno">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" stroke="#ecd9ae" stroke-width="1.8"/><path d="M7 15c2-4 4-6 6-6 1.5 0 2.5 1 4 1" stroke="#ecd9ae" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="9" r="1.6" fill="#ecd9ae"/><path d="M8 21h8" stroke="#ecd9ae" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <div class="cover-title">Diseño de jardín pequeño</div>
+            <div class="cover-sub">Espacios que respiran</div>
+          </div>
+          <div class="card-body">
+            <p>Cómo diseñar un jardín pequeño sin que se vea agobiante: distribución, proporciones, plantas que dan amplitud y los errores que empequeñecen un espacio, con ejemplos paso a paso.</p>
+            <div class="card-meta"><span class="tag">PDF + EPUB</span><span class="tag">Paso a paso</span></div>
+            <div class="card-foot"><span class="price">Gratis</span><a class="buy press" href="https://bilbacin.gumroad.com/l/foddku" target="_blank" rel="noopener">Descargar gratis</a></div>
+          </div>
+        </article>
+
+        <article class="card press lift reveal">
+          <div class="cover c-poda">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.4" stroke="#f0d3b8" stroke-width="1.8"/><circle cx="6.5" cy="6.5" r="2.4" stroke="#f0d3b8" stroke-width="1.8"/><path d="M8.3 15.8 20 5M8.3 8.2 20 19" stroke="#f0d3b8" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <div class="cover-title">Guía práctica de poda</div>
+            <div class="cover-sub">Cuándo y cómo</div>
+          </div>
+          <div class="card-body">
+            <p>Podar bien y sin miedo: cuándo toca cada planta, qué cortes hacer y cuáles evitar, herramienta necesaria y los errores de poda más comunes que arruinan arbustos y frutales.</p>
+            <div class="card-meta"><span class="tag">PDF + EPUB</span><span class="tag">Calendario de poda</span></div>
+            <div class="card-foot"><span class="price">Gratis</span><a class="buy press" href="https://bilbacin.gumroad.com/l/bjbxjx" target="_blank" rel="noopener">Descargar gratis</a></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="resources-note">Las cinco guías se descargan gratis por separado, en PDF y EPUB, desde los botones de cada tarjeta. Y al final de la página tienes también la checklist gratuita de poda de invierno.</p>
+    </div>
+  </section>
+
+  <section id="mes" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>¿Qué toca este mes en tu jardín?</h2>
+        <p>Un adelanto de lo que encontrarás en las guías gratuitas: elige un mes y mira las tareas principales del jardín y del huerto en Galicia.</p>
+      </div>
+      <div class="month-box reveal">
+        <div class="month-chips" id="monthChips" role="group" aria-label="Elige un mes"></div>
+        <div class="month-cols" id="monthCols">
+          <div>
+            <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c0-5 0-9 0-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 9C12 5 9 2.5 4.5 2.5c0 4.5 2.5 6.5 7.5 6.5Z" fill="currentColor" opacity=".55"/><path d="M12 12c0-4 3-6.5 7.5-6.5 0 4.5-2.5 6.5-7.5 6.5Z" fill="currentColor"/></svg>En el jardín</h3>
+            <ul id="gardenList"></ul>
+          </div>
+          <div>
+            <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8c-1-3 1-5 4-5 0 3-1 5-4 5Z" fill="currentColor" opacity=".55"/><path d="M12 8v13M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 14c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Z" fill="currentColor"/></svg>En el huerto</h3>
+            <ul id="huertoList"></ul>
+          </div>
+        </div>
+        <p class="month-note">Es un resumen: en las guías «Tu jardín en Galicia mes a mes» y «Huerto en Galicia mes a mes» tienes el detalle completo de cada mes, con plantas, poda y césped.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="recomendados">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Lo que uso y recomiendo</h2>
+        <p>Las herramientas y productos que uso en mi trabajo de jardinería en Galicia, agrupados por lo que más se repite en un jardín: poda, césped, riego, siembra y cuidado de las herramientas.</p>
+      </div>
+      <div class="amazon-head">
+        <div class="cat reveal">
+          <h3>Por qué estas categorías</h3>
+          <p>Son los trabajos que más se repiten en las guías y en el día a día: una buena poda, un césped cuidado, sembrar bien desde el principio, regar sin desperdiciar agua y mantener cada herramienta lista para la siguiente jornada. Si empiezas por aquí, cubres casi todo el trabajo del año.</p>
+        </div>
+        <div class="design-img reveal">
+          <img src="assets/img7.webp" alt="Ilustración en acuarela de herramientas de jardinería sobre un banco de trabajo de madera" />
+        </div>
+      </div>
+      <div class="cat-grid">
+        <div class="cat press lift reveal">
+          <h3>Tijeras de podar eléctricas</h3>
+          <p>La herramienta que más uso. Estas tijeras de podar eléctricas de 50&nbsp;mm, a batería de 21&nbsp;V, hacen la poda de las guías mucho más ligera, sobre todo en ramas gruesas y jornadas largas.</p>
+          <a href="https://link.amazon/B04RFlauQ" target="_blank" rel="noopener sponsored">Ver las tijeras eléctricas en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Desbrozadora a batería</h3>
+          <p>Para bordes, cunetas y zonas donde no llega el cortacésped. Esta desbrozadora Dong Cheng de 40&nbsp;V, con 33&nbsp;cm de ancho de corte, doble hilo de 2,0&nbsp;mm y motor sin escobillas, incluye dos baterías de 2,0&nbsp;Ah.</p>
+          <a href="https://link.amazon/B0cQHLmZO" target="_blank" rel="noopener sponsored">Ver la desbrozadora en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Aceite de cadena Stihl Forestplus</h3>
+          <p>Aceite para cadena de motosierra en garrafa de 5&nbsp;litros: el consumible que no puede faltar cuando toca poda y desbroce con motosierra, para que la cadena trabaje lubricada y dure más.</p>
+          <a href="https://link.amazon/B0abtydF1" target="_blank" rel="noopener sponsored">Ver el aceite de cadena en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Cortacésped manual Gardena Plus 400</h3>
+          <p>Cortacésped manual de rodillos para un acabado de césped inglés: corte limpio y sin ruido en jardines pequeños, sin gasolina ni batería.</p>
+          <a href="https://link.amazon/B0fblGp8F" target="_blank" rel="noopener sponsored">Ver el cortacésped manual en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Cortacésped de cilindro a batería Einhell</h3>
+          <p>Cortacésped de cilindro a batería de 18&nbsp;V (GE-HM 18/38 Li-Solo), con 38&nbsp;cm de ancho de corte para hasta 400&nbsp;m², 5 cuchillas de acero y cesta recogedora de 45&nbsp;l. Batería no incluida.</p>
+          <a href="https://link.amazon/B00gccgqS" target="_blank" rel="noopener sponsored">Ver el cortacésped de cilindro en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Cortasetos inalámbrico WORFCI</h3>
+          <p>Cortasetos inalámbrico con espada de 20&nbsp;pulgadas para dar forma a setos y arbustos sin depender del cable. Incluye dos baterías y cargador, y su mango giratorio de 180° facilita trabajar en los laterales y en la parte alta del seto.</p>
+          <a href="https://link.amazon/B06nspHJX" target="_blank" rel="noopener sponsored">Ver el cortasetos en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Disolvente de resina Stihl</h3>
+          <p>Disolvente de resina Stihl para limpiar la resina de las cuchillas del cortasetos y de la espada de la motosierra, y que la herramienta corte como el primer día tras cada jornada de poda.</p>
+          <a href="https://link.amazon/B042O8EiU" target="_blank" rel="noopener sponsored">Ver el disolvente de resina en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Robot cortacésped Sunseeker S5</h3>
+          <p>Robot cortacésped sin cable perimetral, con tracción AWD y navegación RTK con visión AI, para parcelas de hasta 1.600&nbsp;m² y pendientes de hasta el 60&nbsp;%.</p>
+          <a href="https://link.amazon/B0g9oEwt8" target="_blank" rel="noopener sponsored">Ver el robot cortacésped en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Semilleros y siembra</h3>
+          <p>Bandejas, propagadores y sustrato de siembra para adelantar tomates, pimientos y lechugas en casa, como se explica en la guía del huerto.</p>
+          <a href="https://www.amazon.es/s?k=semillero+propagador&tag=jardiner00-21" target="_blank" rel="noopener sponsored">Ver en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Riego por goteo</h3>
+          <p>En Galicia también hay semanas secas en verano. Un kit de goteo sencillo riega el huerto y los bancales sin desperdiciar agua ni mojar las hojas.</p>
+          <a href="https://www.amazon.es/s?k=kit+riego+por+goteo&tag=jardiner00-21" target="_blank" rel="noopener sponsored">Ver en Amazon.es →</a>
+        </div>
+        <div class="cat press lift reveal">
+          <h3>Acolchado y sustrato</h3>
+          <p>Corteza, fibra y sustratos para acolchar: menos malas hierbas, suelo húmedo más tiempo y raíces protegidas del frío y del calor.</p>
+          <a href="https://www.amazon.es/s?k=acolchado+jardin&tag=jardiner00-21" target="_blank" rel="noopener sponsored">Ver en Amazon.es →</a>
+        </div>
+      </div>
+      <p class="affiliate-note">Aviso de afiliado: algunos enlaces de esta página son de afiliado (Amazon, Awin y otras redes). Si compras a través de ellos, gano una comisión sin coste adicional para ti. Solo recomiendo productos que uso o que elegiría para mi trabajo.</p>
+    </div>
+  </section>
+
+  <section id="sigueme">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Sígueme y escríbeme</h2>
+        <p>En Pinterest encontrarás ideas y consejos de jardín y huerto en Galicia, y en Instagram puedes escribirme sobre el diseño de tu jardín o cualquier duda.</p>
+      </div>
+      <div class="about reveal">
+        <a class="social-btn press" href="https://es.pinterest.com/luisjimnezjardinesengalicia/" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.65 19.31c-.05-.82-.1-2.07.02-2.96l1.16-4.9s-.3-.59-.3-1.46c0-1.37.8-2.4 1.79-2.4.84 0 1.25.63 1.25 1.4 0 .85-.54 2.11-.82 3.29-.23.98.5 1.79 1.47 1.79 1.76 0 3.12-1.86 3.12-4.54 0-2.38-1.71-4.04-4.15-4.04a4.3 4.3 0 0 0-4.48 4.32c0 .85.33 1.77.74 2.27.08.1.09.18.07.28l-.28 1.13c-.04.18-.14.22-.33.13-1.25-.58-2.03-2.4-2.03-3.87 0-3.15 2.29-6.04 6.6-6.04 3.46 0 6.16 2.47 6.16 5.77 0 3.44-2.17 6.21-5.19 6.21-1.01 0-1.97-.53-2.29-1.15l-.62 2.37c-.23.87-.84 1.96-1.25 2.62A10 10 0 1 0 12 2Z"/></svg>
+          Pinterest
+        </a>
+        <a class="social-btn press" href="https://www.instagram.com/lu.a.jimenez/" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          Instagram · @lu.a.jimenez
+        </a>
+        <a class="social-btn press" href="mailto:bilbacin@gmail.com">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          bilbacin@gmail.com
+        </a>
+        <a class="social-btn press" href="https://bilbacin.gumroad.com/l/hnapoiv" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16l-1.5 9.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5L4 7Z"/><path d="M4 7 3 3H1.5M8 21a1.5 1.5 0 1 0 0-.01M17 21a1.5 1.5 0 1 0 0-.01"/></svg>
+          Checklist gratuita
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist" aria-label="Checklist gratuita de poda de invierno">
+    <div class="wrap">
+      <div class="free-block reveal">
+        <p class="free-tag">Gratis · Para jardines en Galicia</p>
+        <h3>Qué podar en Galicia en invierno</h3>
+        <p>Checklist gratuita de diciembre a febrero: qué podar cada mes, qué plantas no tocar hasta su momento y las reglas antes de abrir la tijera. En 2 páginas para imprimir.</p>
+        <a class="btn btn-solid press" href="https://bilbacin.gumroad.com/l/hnapoiv" target="_blank" rel="noopener">Descargar la checklist gratuita</a>
+        <p class="free-note">Solo te pide tu correo para enviártela. Sin coste.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="f-brand">Luis Jiménez · Jardines en Galicia</p>
+    <p>Asistencia remota en diseño de jardines para toda Galicia, desde A Coruña, Oleiros y Culleredo, y guías gratuitas de jardinería y huerto en clima atlántico.</p>
+    <p><a href="#contacto">Cuéntame tu jardín</a> · Checklist gratuita en <a href="https://bilbacin.gumroad.com/l/hnapoiv" target="_blank" rel="noopener">Gumroad</a> · Contacto: <a href="mailto:bilbacin@gmail.com">bilbacin@gmail.com</a> · <a href="https://www.instagram.com/lu.a.jimenez/" target="_blank" rel="noopener">Instagram</a> · <a href="https://es.pinterest.com/luisjimnezjardinesengalicia/" target="_blank" rel="noopener">Pinterest</a></p>
+  </div>
+</footer>
+
+<script>
+  /* Aparición suave: si la persona sigue desplazando, la transición se interrumpe sin saltos */
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px 6% 0px" });
+    els.forEach(function (el, i) {
+      el.style.setProperty("--d", (i % 4) * 70 + "ms");
+      io.observe(el);
+    });
+  })();
+</script>
+
+<script>
+  var MESES = [
+    { nombre: "Enero",
+      jardin: ["Poda de frutales de hoja caduca y de rosales en los días sin helada.", "Plantar árboles y arbustos a raíz desnuda, que arraigan muy bien ahora.", "Revisar tutores y ataduras antes de los temporales de invierno."],
+      huerto: ["Sembrar habas y guisantes en las zonas más suaves.", "Cosechar coles, puerros y grelos de invierno.", "Planificar los bancales y pedir las semillas de la temporada."] },
+    { nombre: "Febrero",
+      jardin: ["Terminar las podas de invierno antes de que broten las plantas.", "Dividir y trasplantar vivaces que ya asoman.", "Proteger las camelias en flor de las heladas tardías."],
+      huerto: ["Sembrar en semillero protegido tomate y pimiento a final de mes.", "Plantar patata temprana en zonas costeras suaves.", "Abonar los bancales con compost o estiércol bien hecho."] },
+    { nombre: "Marzo",
+      jardin: ["Primera siega del césped y escarificado si está apelmazado.", "Abonar arbustos y rosales para la brotación.", "Plantar hortensias y arbustos de floración veraniega."],
+      huerto: ["Semilleros de tomate, pimiento, berenjena y lechuga.", "Plantar patatas y cebollas.", "Siembra directa de zanahoria, remolacha y acelga."] },
+    { nombre: "Abril",
+      jardin: ["Vigilar pulgón en brotes tiernos y actuar pronto.", "Plantar vivaces y anuales de flor de verano.", "Segunda abonada del césped y siegas ya regulares."],
+      huerto: ["Trasplantar lechugas y coles del semillero.", "Sembrar calabacín en maceta, protegido.", "A finales de mes, siembra directa de judías en zonas suaves."] },
+    { nombre: "Mayo",
+      jardin: ["Podar los arbustos de floración primaveral cuando acaben de florecer.", "Acolchar macizos para guardar la humedad.", "Subir la altura de corte del césped si aprieta el calor."],
+      huerto: ["Plantar fuera tomates, pimientos y calabacines pasada la helada.", "Entutorar tomates y judías.", "Sembrar judías, maíz y pepino al aire libre."] },
+    { nombre: "Junio",
+      jardin: ["Riego regular y profundo, mejor a primera hora.", "Despunte de hortensias marchitas y limpieza de vivaces.", "Vigilar mildiu y oídio con la humedad ambiental."],
+      huerto: ["Cosechar guisantes, habas tardías y primeras patatas.", "Sembrar judías y calabacín de forma escalonada.", "Tratar el tomate preventivamente contra el mildiu."] },
+    { nombre: "Julio",
+      jardin: ["Acolchado generoso en macizos y pie de arbustos.", "Sega alta para que el césped aguante el calor.", "Recoger semillas de las vivaces que más te gusten."],
+      huerto: ["Cosecha fuerte: tomates, judías, calabacines y patatas.", "A finales de mes, sembrar grelos, nabizas y coles de invierno.", "Riego constante del huerto, sin mojar el follaje del tomate."] },
+    { nombre: "Agosto",
+      jardin: ["Poda en verde de frutales ya cosechados.", "Regar los arbustos plantados este año, que aún no tienen raíz profunda.", "Dejar zonas del césped más altas para la fauna útil."],
+      huerto: ["Sembrar escarola, lechuga de otoño y espinaca.", "Plantar coles, coliflor y brócoli de invierno.", "Conservar el excedente: congelar judías y hacer salsa de tomate."] },
+    { nombre: "Septiembre",
+      jardin: ["La mejor época para sembrar o resembrar el césped.", "Plantar bulbos de primavera a final de mes.", "Dividir vivaces y mover arbustos que sobran en su sitio."],
+      huerto: ["Plantar grelos y coles si no lo hiciste en agosto.", "Sembrar habas a finales de mes en la costa.", "Recoger las últimas patatas y guardarlas en sitio oscuro."] },
+    { nombre: "Octubre",
+      jardin: ["Plantar árboles, arbustos y setos: el suelo aún está templado.", "Bulbos de primavera: narcisos, tulipanes y jacintos.", "Recoger la hoja caída para compost o acolchado."],
+      huerto: ["Sembrar habas, guisantes y ajos.", "Cosechar calabazas y las últimas judías.", "Sembrar abono verde en los bancales que quedan libres."] },
+    { nombre: "Noviembre",
+      jardin: ["Empieza la temporada de plantar a raíz desnuda.", "Proteger del viento las plantas de la costa con tutores firmes.", "Limpiar y guardar las herramientas de la temporada."],
+      huerto: ["Plantar ajos, que es su mes clásico.", "Sembrar habas si el otoño viene suave.", "Cosechar coles, puerros y primeras nabizas."] },
+    { nombre: "Diciembre",
+      jardin: ["Poda de frutales de manzana y peral en días secos.", "Revisar ataduras y protecciones antes de los temporales.", "Disfrutar de las camelias, que empiezan su floración."],
+      huerto: ["Plantar ajos y sembrar habas en zonas costeras.", "Cosechar grelos, coles y puerros para las fiestas.", "Repasar el plan del huerto y las semillas para enero."] }
+  ];
+
+  var chipsBox = document.getElementById("monthChips");
+  var monthCols = document.getElementById("monthCols");
+  var gardenList = document.getElementById("gardenList");
+  var huertoList = document.getElementById("huertoList");
+  var buttons = [];
+  var switchTimer = null;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function fillList(ul, items) {
+    ul.innerHTML = "";
+    items.forEach(function (txt) {
+      var li = document.createElement("li");
+      li.textContent = txt;
+      ul.appendChild(li);
+    });
+  }
+
+  function applyMonth(i) {
+    fillList(gardenList, MESES[i].jardin);
+    fillList(huertoList, MESES[i].huerto);
+  }
+
+  function selectMonth(i, instant) {
+    buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    if (instant || reduced) { applyMonth(i); return; }
+    /* Fundido interrumpible: un toque nuevo cancela el anterior y sigue desde donde está */
+    if (switchTimer) clearTimeout(switchTimer);
+    monthCols.classList.add("switching");
+    switchTimer = setTimeout(function () {
+      applyMonth(i);
+      monthCols.classList.remove("switching");
+      switchTimer = null;
+    }, 180);
+  }
+
+  MESES.forEach(function (m, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "press";
+    b.textContent = m.nombre;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () { selectMonth(i, false); });
+    chipsBox.appendChild(b);
+    buttons.push(b);
+  });
+
+  selectMonth(new Date().getMonth(), true);
+</script>
+
+<script>
+  (function () {
+    var nombre = document.getElementById("fNombre");
+    var localidad = document.getElementById("fLocalidad");
+    var tipo = document.getElementById("fTipo");
+    var tamano = document.getElementById("fTamano");
+    var mensaje = document.getElementById("fMensaje");
+    var preview = document.getElementById("fPreview");
+    var mailBtn = document.getElementById("mailBtn");
+    var copyBtn = document.getElementById("copyBtn");
+    var copyStatus = document.getElementById("copyStatus");
+    if (!preview || !mailBtn) return;
+
+    function build() {
+      var lines = ["Hola, Luis:", ""];
+      lines.push("Quiero ayuda con el diseño de mi jardín: " + tipo.value.toLowerCase() + ".");
+      if (localidad.value.trim()) lines.push("El jardín está en: " + localidad.value.trim() + ".");
+      lines.push("Tamaño aproximado: " + tamano.value.toLowerCase() + ".");
+      if (mensaje.value.trim()) { lines.push(""); lines.push(mensaje.value.trim()); }
+      lines.push("");
+      lines.push(nombre.value.trim() ? "Gracias, " + nombre.value.trim() : "Gracias");
+      var text = lines.join("\n");
+      preview.value = text;
+      mailBtn.href = "mailto:bilbacin@gmail.com?subject=" +
+        encodeURIComponent("Quiero diseñar mi jardín") +
+        "&body=" + encodeURIComponent(text);
+    }
+    document.getElementById("briefForm").addEventListener("submit", function (e) { e.preventDefault(); });
+    [nombre, localidad, tipo, tamano, mensaje].forEach(function (el) {
+      el.addEventListener("input", build);
+      el.addEventListener("change", build);
+    });
+    copyBtn.addEventListener("click", function () {
+      function done() { copyStatus.textContent = "Mensaje copiado. Pégalo donde quieras enviármelo."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(preview.value).then(done, function () {
+          preview.select(); document.execCommand("copy"); done();
+        });
+      } else {
+        preview.select(); document.execCommand("copy"); done();
+      }
+    });
+    build();
+  })();
+</script>
+
+<script>
+  /* Parallax ligero y brillo de cristal que sigue el desplazamiento.
+     Todo se interpola con rAF (suave e interrumpible) y se apaga con
+     prefers-reduced-motion. */
+  (function () {
+    var nav = document.querySelector("nav.top");
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function onScrollNav() {
+      if (nav) nav.classList.toggle("scrolled", window.scrollY > 24);
+    }
+    onScrollNav();
+    if (reduced) {
+      window.addEventListener("scroll", onScrollNav, { passive: true });
+      return;
+    }
+    var root = document.documentElement;
+    var imgs = Array.prototype.slice.call(
+      document.querySelectorAll(".hero-img img, .design-img img"));
+    var cur = { py: 0, wy: 0, sheen: 0.25 };
+    var raf = null;
+
+    function targets() {
+      var max = Math.max(1, root.scrollHeight - window.innerHeight);
+      var progress = Math.min(1, Math.max(0, window.scrollY / max));
+      return {
+        py: -72 * progress,                       /* la foto deriva despacio */
+        wy: 48 * progress,                        /* los degradados, al contrario */
+        sheen: 0.5 + 0.5 * Math.sin(window.scrollY / 640)
+      };
+    }
+    function frame() {
+      raf = null;
+      onScrollNav();
+      var t = targets();
+      var settled = true;
+      ["py", "wy", "sheen"].forEach(function (k) {
+        var diff = t[k] - cur[k];
+        if (Math.abs(diff) > 0.001) settled = false;
+        cur[k] += diff * 0.085;
+      });
+      root.style.setProperty("--py", cur.py.toFixed(2) + "px");
+      root.style.setProperty("--wy", cur.wy.toFixed(2) + "px");
+      root.style.setProperty("--sheen", cur.sheen.toFixed(3));
+      var vh = window.innerHeight;
+      imgs.forEach(function (img) {
+        var r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) return;
+        var off = ((r.top + r.height / 2) - vh / 2) / vh;
+        img.style.setProperty("--iy", Math.max(-26, Math.min(26, off * -30)).toFixed(1) + "px");
+      });
+      if (!settled) raf = requestAnimationFrame(frame);
+    }
+    function request() { if (!raf) raf = requestAnimationFrame(frame); }
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    request();
+  })();
+</script>
+<script>
+  /* Reproductor de YouTube: la miniatura se ve siempre y, al tocarla,
+     se carga el embed oficial sin sandbox y con referrer, que es lo
+     que YouTube exige para reproducir vídeos incrustados. */
+  (function () {
+    var posters = document.querySelectorAll(".video-poster[data-video-id]");
+    posters.forEach(function (poster) {
+      poster.addEventListener("click", function () {
+        var frame = poster.parentElement;
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube.com/embed/" +
+          encodeURIComponent(poster.getAttribute("data-video-id")) + "?autoplay=1&rel=0";
+        iframe.title = poster.getAttribute("data-video-title") || "Vídeo de YouTube";
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+        iframe.setAttribute("allowfullscreen", "");
+        frame.replaceChild(iframe, poster);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
