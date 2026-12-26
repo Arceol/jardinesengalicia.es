@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light dark" />
 <meta name="description" content="Luis Jiménez · Jardines en Galicia. Asistencia remota en diseño de jardines pensado para el clima atlántico gallego: cuéntame tu jardín y trabajamos a distancia. Con guías gratuitas de jardinería y huerto." />
 <link rel="icon" href="data:," />
 <title>Jardines en Galicia — Luis Jiménez</title>
@@ -32,9 +32,9 @@
     --ease:cubic-bezier(.32,.72,0,1);
     --spring:cubic-bezier(.34,1.56,.64,1);
     --sheen:.25;
-    color-scheme:only light;
+    color-scheme:light dark;
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){
+  @media (prefers-color-scheme:dark){
     :root{
       --bg:#0a120c; --bg2:#101a12; --card:#1c1c1e; --ink:#f5f5f7; --ink2:#cfcfd4;
       --green:#8fd69a; --green-strong:#b7e3bc; --green-soft:rgba(127,201,138,.16); --terra:#eda87e;
@@ -98,7 +98,7 @@
     transform:translate3d(0,var(--wy,0px),0);
     will-change:transform;
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){
+  @media (prefers-color-scheme:dark){
     .backdrop-photo{filter:saturate(1.05) brightness(.72)}
     .backdrop-veil{background:
       radial-gradient(90% 55% at 12% 0%, rgba(0,0,0,.25), transparent 60%),
@@ -128,7 +128,7 @@
     background-position:calc(var(--sheen) * 170% - 35%) 0, calc(var(--sheen) * 115%) 0;
     opacity:.6;
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){
+  @media (prefers-color-scheme:dark){
     .hero-panel::after, .help-card::after, .receive::after,
     .how-steps li::after, .contact-intro::after, .brief::after, .free-block::after,
     .card::after, .month-box::after, .cat::after, .affiliate-note::after{opacity:.45}
@@ -166,7 +166,7 @@
   .navlink{color:var(--ink);text-decoration:none;font-size:.94rem;font-weight:500;padding:8px 11px;border-radius:999px;
     min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
   @media (hover:hover){.navlink:hover{background:rgba(255,255,255,.45)}}
-  @media (prefers-color-scheme:dark) and (max-width:0px) and (hover:hover){.navlink:hover{background:rgba(255,255,255,.14)}}
+  @media (prefers-color-scheme:dark) and (hover:hover){.navlink:hover{background:rgba(255,255,255,.14)}}
   .navlink.nav-cta{
     position:relative;overflow:hidden;color:#fff;font-weight:600;padding:8px 17px;
     background:linear-gradient(180deg, rgba(63,130,72,.88), rgba(38,92,46,.86));
@@ -174,7 +174,7 @@
     box-shadow:0 6px 18px rgba(46,107,52,.32), inset 0 1px 0 rgba(255,255,255,.5);
     backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.navlink.nav-cta{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.92), rgba(127,201,138,.88))}}
+  @media (prefers-color-scheme:dark){.navlink.nav-cta{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.92), rgba(127,201,138,.88))}}
   @media (max-width:760px){
     nav.top{border-radius:30px}
     nav.top .wrap{padding:8px 12px 10px 16px}
@@ -217,7 +217,7 @@
     content:"";position:absolute;left:2%;top:34.5%;width:52%;height:30px;pointer-events:none;
     background:radial-gradient(50% 50% at 50% 50%, rgba(31,56,34,.38), rgba(31,56,34,0) 70%);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){
+  @media (prefers-color-scheme:dark){
     .hero-figure::after{background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.6), rgba(0,0,0,0) 70%)}
   }
   .hero-figure img{
@@ -288,12 +288,12 @@
     background:linear-gradient(180deg, rgba(63,130,72,.9), rgba(36,88,44,.88));
     box-shadow:0 10px 28px rgba(46,107,52,.34), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.18);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.btn-solid{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.94), rgba(127,201,138,.9))}}
+  @media (prefers-color-scheme:dark){.btn-solid{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.94), rgba(127,201,138,.9))}}
   .btn-ghost{
     color:var(--green);background:rgba(255,255,255,.42);
     box-shadow:0 8px 24px rgba(31,56,34,.14), var(--inset);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.btn-ghost{background:rgba(255,255,255,.1)}}
+  @media (prefers-color-scheme:dark){.btn-ghost{background:rgba(255,255,255,.1)}}
   .hero-img{
     position:relative;border-radius:38px;overflow:hidden;max-width:980px;margin:24px auto 0;
     border:1px solid var(--edge-soft);box-shadow:var(--shadow-lg),var(--inset);
@@ -316,12 +316,12 @@
     border:1px solid var(--edge-soft);
     box-shadow:inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--edge-soft);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){
+  @media (prefers-color-scheme:dark){
     section.alt{background:linear-gradient(155deg, rgba(46,107,52,.22), rgba(70,110,170,.16) 55%, rgba(180,110,80,.14))}
   }
   section.alt + section{padding-top:84px}
   .sec-head{max-width:700px;margin-bottom:40px;text-shadow:0 1px 14px rgba(255,255,255,.55)}
-  @media (prefers-color-scheme:dark) and (max-width:0px){.sec-head{text-shadow:0 1px 14px rgba(0,0,0,.6)}}
+  @media (prefers-color-scheme:dark){.sec-head{text-shadow:0 1px 14px rgba(0,0,0,.6)}}
   .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
   .sec-head h2{font-size:clamp(2rem,4.6vw,3rem);letter-spacing:-.026em;margin-bottom:12px}
   .sec-head p{color:var(--ink2);font-size:1.14rem;line-height:1.45;letter-spacing:-.012em}
@@ -353,7 +353,7 @@
 
   .how{margin-top:64px}
   .how h3{font-size:clamp(1.7rem,3.6vw,2.3rem);letter-spacing:-.024em;margin-bottom:28px;text-shadow:0 1px 14px rgba(255,255,255,.55)}
-  @media (prefers-color-scheme:dark) and (max-width:0px){.how h3{text-shadow:0 1px 14px rgba(0,0,0,.6)}}
+  @media (prefers-color-scheme:dark){.how h3{text-shadow:0 1px 14px rgba(0,0,0,.6)}}
   .how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   @media (max-width:860px){.how-steps{grid-template-columns:1fr 1fr}}
   @media (max-width:520px){.how-steps{grid-template-columns:1fr}}
@@ -365,7 +365,7 @@
     box-shadow:0 6px 16px rgba(46,107,52,.3), inset 0 1px 0 rgba(255,255,255,.55);
     align-items:center;justify-content:center;font-weight:700;margin-bottom:12px;
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.how-steps .n{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.94), rgba(127,201,138,.9))}}
+  @media (prefers-color-scheme:dark){.how-steps .n{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.94), rgba(127,201,138,.9))}}
   .how-steps strong{display:block;color:var(--ink);font-size:1.08rem;letter-spacing:-.015em;margin-bottom:4px}
 
   /* ---------- Contacto ---------- */
@@ -388,7 +388,7 @@
     outline:none;border-color:var(--green);background:rgba(255,255,255,.78);
     box-shadow:0 0 0 4px rgba(46,107,52,.18), inset 0 1px 0 rgba(255,255,255,.6);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){
+  @media (prefers-color-scheme:dark){
     .brief input:focus,.brief select:focus,.brief textarea:focus{background:rgba(255,255,255,.16)}
   }
   .brief textarea{resize:vertical;line-height:1.45}
@@ -399,7 +399,7 @@
 
   /* ---------- Guías ---------- */
   .guides-note{text-align:center;color:var(--ink2);margin-bottom:28px;font-size:1.02rem;text-shadow:0 1px 12px rgba(255,255,255,.55)}
-  @media (prefers-color-scheme:dark) and (max-width:0px){.guides-note{text-shadow:0 1px 12px rgba(0,0,0,.6)}}
+  @media (prefers-color-scheme:dark){.guides-note{text-shadow:0 1px 12px rgba(0,0,0,.6)}}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
   @media (max-width:380px){.grid{grid-template-columns:1fr}}
   .card{border-radius:34px;overflow:hidden;display:flex;flex-direction:column}
@@ -423,7 +423,7 @@
     border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:600;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.tag{background:rgba(255,255,255,.1)}}
+  @media (prefers-color-scheme:dark){.tag{background:rgba(255,255,255,.1)}}
   .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}
   .price{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:var(--green)}
   .buy{
@@ -434,7 +434,7 @@
     box-shadow:0 8px 22px rgba(184,92,56,.34), inset 0 1px 0 rgba(255,255,255,.55);
     backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.buy{color:#2a1408;background:linear-gradient(180deg, rgba(244,186,146,.94), rgba(237,168,126,.9))}}
+  @media (prefers-color-scheme:dark){.buy{color:#2a1408;background:linear-gradient(180deg, rgba(244,186,146,.94), rgba(237,168,126,.9))}}
   /* Calendario 2027 primero, como tarjeta destacada a todo el ancho;
      debajo van los vídeos y después las cinco guías. */
   .grid-featured{grid-template-columns:1fr}
@@ -446,7 +446,7 @@
     .card-featured .cover{flex:none}
   }
   .resources-note{margin-top:26px;text-align:center;color:var(--ink2);font-size:.98rem;text-shadow:0 1px 12px rgba(255,255,255,.55)}
-  @media (prefers-color-scheme:dark) and (max-width:0px){.resources-note{text-shadow:0 1px 12px rgba(0,0,0,.6)}}
+  @media (prefers-color-scheme:dark){.resources-note{text-shadow:0 1px 12px rgba(0,0,0,.6)}}
 
   /* ---------- Vídeos de las guías ---------- */
   .video-row{
@@ -471,7 +471,7 @@
     background-position:calc(var(--sheen) * 170% - 35%) 0, calc(var(--sheen) * 115%) 0;
     opacity:.6;
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.video-block::after{opacity:.45}}
+  @media (prefers-color-scheme:dark){.video-block::after{opacity:.45}}
   .video-copy{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
   .video-tag{font-weight:700;font-size:.9rem;color:var(--terra);margin-bottom:8px}
   .video-copy h3{font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.024em;margin-bottom:12px}
@@ -542,13 +542,13 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 4px 14px rgba(31,56,34,.1);
     backdrop-filter:blur(14px) saturate(1.7);-webkit-backdrop-filter:blur(14px) saturate(1.7);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.month-chips button{background:rgba(255,255,255,.1)}}
+  @media (prefers-color-scheme:dark){.month-chips button{background:rgba(255,255,255,.1)}}
   .month-chips button[aria-pressed="true"]{
     color:#fff;border-color:rgba(255,255,255,.42);
     background:linear-gradient(180deg, rgba(63,130,72,.92), rgba(36,88,44,.9));
     box-shadow:0 8px 20px rgba(46,107,52,.32), inset 0 1px 0 rgba(255,255,255,.55);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.month-chips button[aria-pressed="true"]{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.94), rgba(127,201,138,.9))}}
+  @media (prefers-color-scheme:dark){.month-chips button[aria-pressed="true"]{color:#0d1a0e;background:linear-gradient(180deg, rgba(159,221,168,.94), rgba(127,201,138,.9))}}
   .month-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;transition:opacity .3s var(--ease),transform .3s var(--ease)}
   .month-cols.switching{opacity:0;transform:translateY(8px)}
   @media (max-width:640px){.month-cols{grid-template-columns:1fr}}
@@ -581,7 +581,7 @@
     border:1px solid var(--edge-soft);box-shadow:0 8px 24px rgba(31,56,34,.14),var(--inset);
     backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);
   }
-  @media (prefers-color-scheme:dark) and (max-width:0px){.social-btn{background:rgba(255,255,255,.1)}}
+  @media (prefers-color-scheme:dark){.social-btn{background:rgba(255,255,255,.1)}}
   footer{
     margin:90px 12px 12px;border-radius:44px;
     background:var(--glass);
